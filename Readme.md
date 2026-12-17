@@ -23,11 +23,11 @@ Modelo analítico desenvolvido em **Microsoft Excel** para monitorizar e auditar
 
 ---
 
-## What the model does
-* Converts each production record into a waste cost: meters of rejected film × cost of film per meter.
-* Categorizes rejected packaging by cause (weight deviation, damaged packaging, printing defect).
-* Displays the cost by product, month, and year, as well as the cost per bag produced.
-* Simulates a scenario to test how the rejection rate behaves as the number of days since the last maintenance increases.
+## O que o modelo faz
+* Converte cada registo de produção num custo de desperdício: metros de filme rejeitado × custo do filme por metro.
+* Classifica as embalagens rejeitadas por causa (desvio de peso, embalagem danificada, defeito de impressão).
+* Mostra o custo por produto, mês e ano, e o custo por saco produzido.
+* Testa, como cenário simulado, o comportamento da taxa de rejeição à medida que aumentam os dias desde a última manutenção.
 
 ---
 
@@ -83,6 +83,14 @@ An analytical model developed in **Microsoft Excel** to monitor and audit plasti
 ![Descrição da Imagem](imagens/vffs_non_conformances.jpeg)
 
 ![Descrição da Imagem](imagens/vffs_totals.png)
+
+---
+
+## What the model does
+* Converts each production record into a waste cost: meters of rejected film × cost of film per meter.
+* Categorizes rejected packaging by cause (weight deviation, damaged packaging, printing defect).
+* Displays the cost by product, month, and year, as well as the cost per bag produced.
+* Simulates a scenario to test how the rejection rate behaves as the number of days since the last maintenance increases.
 
 ---
 
