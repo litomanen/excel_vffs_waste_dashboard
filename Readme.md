@@ -62,15 +62,13 @@ Executive analytical model developed in Microsoft Excel to monitor, audit, and r
 
 ## Dashboard Preview
 
-![Descrição da Imagem](imagens/1.jpg)
+![Descrição da Imagem](imagens/vffs_general.jpeg)
 
-![Descrição da Imagem](imagens/2.jpg)
+![Descrição da Imagem](imagens/vffs_costs.jpeg)
 
-![Descrição da Imagem](imagens/3.jpg)
+![Descrição da Imagem](imagens/vffs_non_conformances.jpeg)
 
-![Descrição da Imagem](imagens/4.jpg)
-
-![Descrição da Imagem](imagens/5.jpg)
+![Descrição da Imagem](imagens/vffs_totals.png)
 
 ---
 
