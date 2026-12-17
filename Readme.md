@@ -3,15 +3,9 @@
 # Industrial VFFS Film Waste & Maintenance Analytics Dashboard
 
 ## Resumo do Projeto
-Modelo analítico e executivo desenvolvido em **Microsoft Excel** para monitorizar, auditar e reduzir o desperdício de filme plástico e taxas de não-conformidade em máquinas ensacadoras automáticas (VFFS) no setor alimentar. O projeto cruza dados operacionais de produção com o comportamento mecânico da linha para otimizar os ciclos de manutenção preventiva.
+Modelo analítico desenvolvido em **Microsoft Excel** para monitorizar e auditar o desperdício de filme plástico e taxas de não-conformidade em máquinas ensacadoras automáticas (VFFS) no setor alimentar, com um dashboard interativo de quatro páginas. O projeto cruza dados operacionais de produção com o comportamento mecânico da linha para otimizar os ciclos de manutenção preventiva.
 
----
-
-## Principais KPIs & Métricas Desenvolvidas
-* **Custo Total de Desperdício (€) & Metros (m):** Quantificação financeira e volumétrica do filme rejeitado.
-* **Curva de Degradação Pós-Revisão:** Análise do impacto temporal do desgaste mecânico no aumento de desperdício após a última intervenção.
-* **Duração Média do Ciclo de Manutenção:** Isolamento matemático dos ciclos operacionais reais (~50-60 dias), ignorando valores nulos para evitar distorções estatísticas.
-* **Custo de Desperdício por Saco Produzido (€/un):** Indicador de eficiência unitária que mede o acréscimo de custo por embalagem fabricada devido a não-conformidades.
+**Nota sobre os dados:** o conjunto de dados (1.792 registos de produção, out/2023 a set/2026, 13 produtos) é sintético. Foi gerado para refletir a estrutura, a escala e os modos de falha de linhas VFFS reais, com base nos meus 15 anos de experiência na indústria alimentar. Os valores ilustram o método de custeio e os dados de manutenção são um cenário simulado.
 
 ---
 
@@ -29,10 +23,39 @@ Modelo analítico e executivo desenvolvido em **Microsoft Excel** para monitoriz
 
 ---
 
-## Stack Tecnológica & Metodologia
-* **Ferramenta:** Microsoft Excel (Estrutura relacional plana, Tabelas Dinâmicas, Slicers interativos e Funções Lógicas Avançadas).
-* **Modo de Apresentação:** Interface otimizada em estilo "App" (ocultação de grelhas, barras de fórmulas e cabeçalhos para foco total na experiência do utilizador).
-* **Tratamento de Dados:** Gestão de células vazias e tratamento de erros (`SE`, `MÉDIA.SE`) para garantir rigor estatístico nos cálculos dinâmicos.
+## What the model does
+* Converts each production record into a waste cost: meters of rejected film × cost of film per meter.
+* Categorizes rejected packaging by cause (weight deviation, damaged packaging, printing defect).
+* Displays the cost by product, month, and year, as well as the cost per bag produced.
+* Simulates a scenario to test how the rejection rate behaves as the number of days since the last maintenance increases.
+
+---
+
+## Principais métricas
+
+| Métrica | Valor | Definição |
+| :--- | :--- | :--- |
+| Custo total de desperdício | 16.972 € | Metros de filme rejeitado × custo do filme por metro |
+| Filme desperdiçado | 123.845 m | Soma do filme rejeitado |
+| Embalagens rejeitadas | 397.453 (7,4%) | Embalagens não conformes ÷ total de embalagens |
+| Custo de desperdício por saco produzido | 0,0034 € | Custo total de desperdício ÷ embalagens produzidas |
+| Média de dias entre manutenções (simulado) | ~52 | Média dos dias decorridos antes de cada nova manutenção |
+
+### Resultados do modelo (dados sintéticos)
+
+* Os desvios de peso são **86,5%** das embalagens não conformes; as embalagens danificadas **10%** e os defeitos de impressão **3,5%**.
+* O custo de desperdício reparte-se de forma uniforme pelos produtos: nenhum ultrapassa cerca de **11%** do total.
+* No cenário de manutenção simulado, a taxa de rejeição sobe de **5,8%** (até 15 dias desde a manutenção) para **9,4%** (45 a 60 dias). Mostra o teste que o modelo faria com dados reais de fábrica.
+
+---
+
+## Funcionalidades do Excel utilizadas
+
+* Tabelas estruturadas, PROCV para associar atributos do produto e colunas calculadas.
+* SE para isolar os eventos de manutenção, com médias nas tabelas dinâmicas que ignoram células vazias.
+* Tabelas e gráficos dinâmicos, com segmentadores de ano, mês e produto.
+* Cartões de KPI alimentados por OBTERDADOSDIN (GETPIVOTDATA).
+* Quatro folhas de dashboard com botões de navegação e grelhas ocultas.
 
 ---
 
@@ -45,18 +68,9 @@ Modelo analítico e executivo desenvolvido em **Microsoft Excel** para monitoriz
 # Industrial VFFS Film Waste & Maintenance Analytics Dashboard
 
 ## Project Summary
-Executive analytical model developed in Microsoft Excel to monitor, audit, and reduce plastic film waste and non-conformance rates in automated vertical form, fill, and seal (VFFS) packaging machines in the food sector. The project cross-references operational production data with the mechanical behavior of the line to optimize preventive maintenance cycles.
+An analytical model developed in **Microsoft Excel** to monitor and audit plastic film waste and non-compliance rates on automatic bagging machines (VFFS) within the food sector, featuring an interactive four-page dashboard. The project correlates operational production data with the mechanical performance of the line to optimize preventive maintenance cycles.
 
----
-
-## Key KPIs & Developed Metrics
-* **Total Waste Cost (€) & Meters (m):** Financial and volumetric quantification of the rejected film.
-
-* **Post-Revision Degradation Curve:** Analysis of the temporal impact of mechanical wear on the increase of waste following the last intervention.
-
-* **Average Maintenance Cycle Duration:** Mathematical isolation of real operational cycles (~50-60 days), ignoring null values to prevent statistical distortions.
-
-* **Waste Cost per Produced Bag (€/unit):** Unit efficiency indicator measuring the cost increase per manufactured package due to non-conformities.
+**About the data:** The dataset (1,792 production records, Oct 2023 – Sep 2026, covering 13 products) is synthetic. It was generated to reflect the structure, scale, and failure modes of actual VFFS lines, drawing on my 15 years of experience in the food industry. The figures illustrate the costing methodology, and the maintenance data represents a simulated scenario.
 
 ---
 
@@ -72,12 +86,31 @@ Executive analytical model developed in Microsoft Excel to monitor, audit, and r
 
 ---
 
-## Tech Stack & Methodology 
-* **Tool:** Microsoft Excel (Flat relational structure, Pivot Tables, interactive Slicers, and Advanced Logical Functions).
+## Key Metrics
 
-* **Presentation Mode:** Optimized "App-style" interface (hiding gridlines, formula bars, and headers for total focus on the user experience).
+| Metric | Value | Definition |
+| :--- | :--- | :--- |
+| Total waste cost | €16,972 | Rejected film meters × film cost per meter |
+| Wasted film | 123,845 m | Sum of rejected film |
+| Rejected packages | 397,453 (7.4%) | Non-conforming packages ÷ total packages |
+| Waste cost per bag produced | €0.0034 | Total waste cost ÷ bags produced |
+| Average days between maintenance (simulated) | ~52 | Average number of days elapsed before each new maintenance |
 
-* **Data Treatment:** Management of empty cells and error handling (IF, AVERAGEIF) to ensure statistical rigor in dynamic calculations.
+### Model Results (Synthetic Data)
+
+* Weight deviations account for **86.5%** of non-conforming packages; damaged packages **10%**, and print defects **3.5%**.
+* Waste cost is evenly distributed across products: none exceeds roughly **11%** of the total.
+* In the simulated maintenance scenario, the rejection rate rises from **5.8%** (up to 15 days since maintenance) to **9.4%** (45 to 60 days). This demonstrates the test the model would run with real factory data.
+
+---
+
+## Excel features used
+
+* Structured tables, VLOOKUP to associate product attributes, and calculated columns.
+* IF functions to isolate maintenance events, with averages in PivotTables that ignore empty cells.
+* PivotTables and PivotCharts, with slicers for year, month, and product.
+* KPI cards powered by GETPIVOTDATA.
+* Four dashboard sheets featuring navigation buttons and hidden gridlines.
 
 ---
 
